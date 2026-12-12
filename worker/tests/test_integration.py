@@ -100,6 +100,35 @@ def service(name):
     return matches[0]
 
 
+def worker_storage_reachable(worker):
+    probe = """
+import socket
+from urllib.parse import urlsplit
+from app.config import settings
+
+endpoint = urlsplit(settings.s3_endpoint)
+try:
+    with socket.create_connection((endpoint.hostname, endpoint.port or 80), timeout=1):
+        print("reachable")
+except OSError:
+    print("unreachable")
+"""
+    result = worker.exec_run(["python", "-c", probe])
+    output = result.output.decode("utf-8", errors="replace").strip()
+    assert result.exit_code == 0 and output in {"reachable", "unreachable"}, output
+    return output == "reachable"
+
+
+def wait_for_worker_storage(worker, reachable, timeout=15):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if worker_storage_reachable(worker) is reachable:
+            return
+        time.sleep(0.25)
+    state = "reachable" if reachable else "unreachable"
+    pytest.fail(f"Storage did not become {state} from the worker")
+
+
 @pytest.fixture(autouse=True)
 def isolated():
     assert settings.environment == "test" and settings.fixture
@@ -787,26 +816,38 @@ def test_redis_outage_does_not_lose_committed_jobs():
 
 def test_cleanup_failure_is_recorded_and_retried():
     store = service("storage")
+    worker = service("worker")
     with client() as c:
         job = create(c)
         upload(job)
+        assert worker_storage_reachable(worker)
         try:
             store.stop(timeout=2)
+            wait_for_worker_storage(worker, reachable=False)
             c.delete(f"/api/v1/jobs/{job['jobId']}")
             with connect() as db:
                 db.execute(
                     "UPDATE conversion_jobs SET upload_expires_at=now()-interval '1 second' WHERE id=%s",
                     (job["jobId"],),
                 )
-            cleanup()
-            with connect() as db:
-                row = db.execute(
-                    "SELECT cleanup_failures,purged_at FROM conversion_jobs WHERE id=%s",
-                    (job["jobId"],),
-                ).fetchone()
-                assert row["cleanup_failures"] > 0 and row["purged_at"] is None
+            deadline = time.monotonic() + 30
+            while time.monotonic() < deadline:
+                cleanup()
+                with connect() as db:
+                    row = db.execute(
+                        "SELECT cleanup_failures,purged_at FROM conversion_jobs WHERE id=%s",
+                        (job["jobId"],),
+                    ).fetchone()
+                if row["cleanup_failures"] > 0:
+                    break
+                time.sleep(0.25)
+            else:
+                pytest.fail("Cleanup failure was not recorded while storage was unreachable")
+            assert row["cleanup_failures"] > 0
+            assert row["purged_at"] is None
         finally:
             store.start()
+        wait_for_worker_storage(worker, reachable=True)
         storage_client = storage.client()
         deadline = time.monotonic() + 30
         while time.monotonic() < deadline:
@@ -829,6 +870,7 @@ def test_cleanup_failure_is_recorded_and_retried():
             time.sleep(0.25)
         else:
             pytest.fail("Cleanup did not purge the job after storage became ready")
+        assert purged_at is not None
 
 
 def _attempt_job_creation(c, _):
