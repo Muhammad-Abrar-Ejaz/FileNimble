@@ -1,8 +1,9 @@
 import { toolMetadata } from '@/lib/seo';
-import { ToolSeo } from '@/components/seo/PageSeo';
+import { ToolPageSeo } from '@/components/seo/PageSeo';
 import { getToolBySlug } from '@/lib/registry';
 import { SharedImageConverterClient } from '@/components/converter';
 import { RelatedTools } from '@/components/tools/RelatedTools';
+import { WhyFileNimble } from '@/components/seo/WhyFileNimble';
 import { AdSlot } from '@/components/ads';
 import { HelpCircle, CheckCircle2 } from 'lucide-react';
 
@@ -24,11 +25,15 @@ export default function PngToWebpPage() {
       q: 'Are my PNG files uploaded to a remote server?',
       a: 'No. FileNimble executes the full conversion directly in your browser using HTML5 Canvas APIs. Your files never leave your computer.',
     },
+    {
+      q: 'Can I batch convert multiple PNG images to WebP?',
+      a: 'Yes. Select up to 20 PNG files (50 MiB total batch size) and download each WebP individually or save the entire batch as a ZIP.',
+    },
   ];
 
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-      <ToolSeo slug="png-to-webp" />
+      <ToolPageSeo slug="png-to-webp" />
       <SharedImageConverterClient
         toolTitle="PNG to WebP Converter"
         toolDescription="Convert PNG files to WebP with full transparency preservation and adjustable lossy quality."
@@ -131,6 +136,8 @@ export default function PngToWebpPage() {
           ))}
         </div>
       </section>
+
+      <WhyFileNimble mode="client" toolLabel="PNG to WebP Converter" />
 
       {currentTool && (
         <section className="max-w-5xl mx-auto border-t border-slate-200 dark:border-slate-800 pt-12">

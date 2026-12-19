@@ -32,8 +32,8 @@
       "image-to-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Merge PDF Files | FileNimble",
-    "seoDescription": "Combine multiple PDFs into one document in your chosen order. Preserve page sizes and process your files privately in this browser."
+    "seoTitle": "Merge PDF Files Free Online – In Browser | FileNimble",
+    "seoDescription": "Combine 2 to 10 PDF files into one document in your chosen order. Preserve page sizes with no server upload—fast, private merging directly in your browser."
   },
   {
     "id": "split_pdf",
@@ -68,8 +68,8 @@
       "organize-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Split PDF into Separate Files | FileNimble",
-    "seoDescription": "Turn a PDF into individual page files or custom page groups. Download separate PDFs or a ZIP without uploading your document."
+    "seoTitle": "Split PDF Online Free – Separate Pages | FileNimble",
+    "seoDescription": "Split a PDF into individual pages or custom page groups and download as separate PDFs or a ZIP archive. Runs privately in your browser with no server upload."
   },
   {
     "id": "extract_pdf_pages",
@@ -104,8 +104,8 @@
       "merge-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Extract Pages from PDF | FileNimble",
-    "seoDescription": "Select the pages you need and save them as one new PDF. Use page checkboxes or ranges, with all processing kept on your device."
+    "seoTitle": "Extract Pages from PDF Free – In Browser | FileNimble",
+    "seoDescription": "Select exact PDF pages or custom ranges and save them into a new document. All processing stays locally in your browser with clear limits and no signup."
   },
   {
     "id": "delete_pdf_pages",
@@ -140,8 +140,8 @@
       "rotate-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Delete Pages from PDF | FileNimble",
-    "seoDescription": "Remove selected pages from a PDF and save the remaining pages in their original order. Your document stays in the browser."
+    "seoTitle": "Delete Pages from PDF Free – In Browser | FileNimble",
+    "seoDescription": "Remove unwanted pages from a PDF and download the remaining document in original order. Fast, private page removal in your browser with no server uploads."
   },
   {
     "id": "organize_pdf",
@@ -176,8 +176,8 @@
       "page-numbers-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Reorder PDF Pages | FileNimble",
-    "seoDescription": "Change the order of pages in a PDF with accessible move controls. Keep every page and download the reordered document locally."
+    "seoTitle": "Reorder & Organize PDF Pages Free Online | FileNimble",
+    "seoDescription": "Rearrange PDF pages in any order using accessible move up and move down controls. Keeps every page intact and processes your file privately in the browser."
   },
   {
     "id": "rotate_pdf",
@@ -212,8 +212,8 @@
       "merge-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Rotate PDF Pages | FileNimble",
-    "seoDescription": "Rotate selected PDF pages by 90, 180 or 270 degrees clockwise. Keep other pages unchanged and download a valid PDF privately."
+    "seoTitle": "Rotate PDF Pages 90°, 180°, 270° Online | FileNimble",
+    "seoDescription": "Permanently rotate selected PDF pages clockwise by 90, 180, or 270 degrees without rasterizing text. Free, private processing directly in your browser."
   },
   {
     "id": "compress_pdf",
@@ -257,8 +257,8 @@
       "rotate-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Add a Text Watermark to PDF | FileNimble",
-    "seoDescription": "Place a centered text watermark on every PDF page. Adjust opacity and label drafts or review copies without uploading the file."
+    "seoTitle": "Add Text Watermark to PDF Free Online | FileNimble",
+    "seoDescription": "Stamp a centered text watermark on every page of your PDF with adjustable opacity. Ideal for drafts and review copies, processed privately in your browser."
   },
   {
     "id": "page_numbers_pdf",
@@ -293,8 +293,8 @@
       "image-to-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Add Page Numbers to PDF | FileNimble",
-    "seoDescription": "Add sequential page numbers at the top or bottom center of a PDF. Choose a starting number and generate the result in your browser."
+    "seoTitle": "Add Page Numbers to PDF Free – In Browser | FileNimble",
+    "seoDescription": "Insert sequential page numbers at the top or bottom center of your PDF. Choose your starting number and download privately with zero server uploads."
   },
   {
     "id": "protect_pdf",
@@ -461,8 +461,8 @@
       "image-resize"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Image to PDF Converter – Convert JPG, PNG & WebP to PDF | FileNimble",
-    "seoDescription": "Convert JPG, PNG, and WebP images to PDF online. Merge multiple images into a single multi-page PDF with custom margins and page sizes directly in your browser.",
+    "seoTitle": "Image to PDF Converter – JPG, PNG & WebP | FileNimble",
+    "seoDescription": "Convert JPG, PNG, and WebP images to PDF online. Combine multiple photos into one PDF with custom margins and page sizes privately in your browser.",
     "notes": "Phase 3 canonical image to PDF client tool. Limit: 24 megapixels, 16,384 pixels per side; still images only."
   },
   {
@@ -714,8 +714,8 @@
       "rotate-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "PDF to JPG Converter | FileNimble",
-    "seoDescription": "Render selected PDF pages as real JPEG images at 72 or 144 DPI. Set JPEG quality and download individual images or a local ZIP."
+    "seoTitle": "PDF to JPG Converter Free – 72 & 144 DPI | FileNimble",
+    "seoDescription": "Convert PDF pages to high-quality JPEG images at 72 or 144 DPI. Adjust quality and download individual JPGs or a ZIP archive directly in your browser."
   },
   {
     "id": "pdf_to_png",
@@ -750,8 +750,8 @@
       "extract-pdf-pages"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "PDF to PNG Converter | FileNimble",
-    "seoDescription": "Render selected PDF pages as PNG images with lossless image encoding. Choose resolution and download pages individually or together as a ZIP."
+    "seoTitle": "PDF to PNG Converter Free – Lossless | FileNimble",
+    "seoDescription": "Render PDF pages as crisp, lossless PNG images at 72 or 144 DPI. Download single pages or a ZIP bundle privately in your browser with no server upload."
   },
   {
     "id": "pdf_to_webp",
@@ -878,8 +878,8 @@
       "image-resize"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "JPG to PNG Converter – Convert JPG to PNG Online | FileNimble",
-    "seoDescription": "Convert JPG images to lossless PNG format online in seconds. 100% private browser-side conversion with zero server uploads."
+    "seoTitle": "JPG to PNG Converter – Free & In Browser | FileNimble",
+    "seoDescription": "Convert JPG and JPEG photos to lossless PNG format online in seconds. Supports batch conversion up to 20 files privately in your browser with no uploads."
   },
   {
     "id": "png_to_jpg",
@@ -913,8 +913,8 @@
       "png-to-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "PNG to JPG Converter – Convert PNG Images Online | FileNimble",
-    "seoDescription": "Convert PNG images to JPG format online in seconds. 100% private browser-side conversion with customizable quality and background color.",
+    "seoTitle": "PNG to JPG Converter – Custom Background | FileNimble",
+    "seoDescription": "Convert PNG images to JPG online with adjustable quality and custom background colors for transparency. Fast, private browser-side conversion, no uploads.",
     "notes": "Fully functional Phase 2 client-side canvas converter."
   },
   {
@@ -952,8 +952,8 @@
       "image-compress"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "JPG to WebP Converter – Reduce Image Size Online | FileNimble",
-    "seoDescription": "Convert JPG images to modern WebP format online in seconds. Choose quality and compare actual output sizes with 100% private browser-side conversion."
+    "seoTitle": "JPG to WebP Converter – Shrink Size Free | FileNimble",
+    "seoDescription": "Convert JPG images to modern WebP format to cut file sizes for the web. Tune output quality and compare real file sizes privately in your browser."
   },
   {
     "id": "png_to_webp",
@@ -988,8 +988,8 @@
       "image-compress"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "PNG to WebP Converter – Keep Transparency, Save Space | FileNimble",
-    "seoDescription": "Convert PNG images to WebP online with full transparency support. Choose output quality directly in your browser with zero server uploads."
+    "seoTitle": "PNG to WebP Converter – Keep Transparency | FileNimble",
+    "seoDescription": "Convert PNG images to WebP online while preserving alpha transparency. Choose output quality and shrink web graphics privately in your browser, no uploads."
   },
   {
     "id": "webp_to_jpg",
@@ -1024,8 +1024,8 @@
       "image-resize"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "WebP to JPG Converter – Convert WebP to JPEG Online | FileNimble",
-    "seoDescription": "Convert WebP images to standard JPG format online in seconds. Handle transparency with customizable background colors. 100% private browser-side conversion."
+    "seoTitle": "WebP to JPG Converter – Free In Browser | FileNimble",
+    "seoDescription": "Convert WebP images to widely compatible JPG format in seconds. Handle transparency with custom background colors—private browser conversion, no uploads."
   },
   {
     "id": "webp_to_png",
@@ -1060,8 +1060,8 @@
       "image-compress"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "WebP to PNG Converter – Convert WebP with Transparency | FileNimble",
-    "seoDescription": "Convert WebP images to lossless PNG format online in seconds. Full transparency support and 100% private browser-side conversion with zero server uploads."
+    "seoTitle": "WebP to PNG Converter – Lossless Online | FileNimble",
+    "seoDescription": "Convert WebP images to lossless PNG format with full transparency preserved. Fast batch processing directly in your browser with zero server uploads."
   },
   {
     "id": "avif_to_jpg",
@@ -1263,8 +1263,8 @@
       "png-to-jpg"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Image Compressor – Compress JPG, PNG & WebP Images Online | FileNimble",
-    "seoDescription": "Compress images online with adjustable lossy quality. Reduce JPG and WebP file sizes directly in your browser with zero server uploads."
+    "seoTitle": "Compress Image Online – JPG, PNG & WebP | FileNimble",
+    "seoDescription": "Reduce JPG, PNG, and WebP file sizes online with adjustable quality controls and size comparisons. Compress photos privately in your browser, no uploads."
   },
   {
     "id": "image_resize",
@@ -1309,8 +1309,8 @@
       "image-to-pdf"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Image Resizer – Resize JPG, PNG & WebP Online | FileNimble",
-    "seoDescription": "Resize images online by width, height, or aspect ratio. Fast, private browser-side image resizing with zero server uploads."
+    "seoTitle": "Resize Image Online – JPG, PNG & WebP | FileNimble",
+    "seoDescription": "Resize JPG, PNG, and WebP images by exact width, height, or locked aspect ratio. Fast, private browser-side resizing for web, email, and social media."
   },
   {
     "id": "image_crop",
@@ -1353,8 +1353,8 @@
       "jpg-to-png"
     ],
     "privacyLabel": "Runs in browser",
-    "seoTitle": "Image Cropper – Crop JPG, PNG & WebP Online | FileNimble",
-    "seoDescription": "Crop images online with an interactive visual cropper and preset aspect ratios (1:1, 4:3, 16:9). 100% private browser-side cropping with zero server uploads."
+    "seoTitle": "Crop Image Online – Preset Aspect Ratios | FileNimble",
+    "seoDescription": "Crop JPG, PNG, and WebP images with an interactive cropper and 1:1, 4:3, or 16:9 presets. Process photos privately in your browser with zero server uploads."
   },
   {
     "id": "image_rotate",
@@ -1508,8 +1508,8 @@
       "markdown-to-docx",
       "docx-to-markdown"
     ],
-    "seoTitle": "Convert Markdown to HTML Online | FileNimble",
-    "seoDescription": "Convert GitHub Flavored Markdown (GFM) into clean HTML with table support and XSS sanitization."
+    "seoTitle": "Markdown to HTML Converter – Safe GFM | FileNimble",
+    "seoDescription": "Convert GitHub Flavored Markdown into clean HTML with table support and built-in XSS sanitization. Fast, private browser conversion with zero server uploads."
   },
   {
     "id": "html_to_markdown",
@@ -1546,8 +1546,8 @@
       "markdown-to-docx",
       "docx-to-markdown"
     ],
-    "seoTitle": "Convert HTML to Markdown Online | FileNimble",
-    "seoDescription": "Convert HTML documents and web snippets into clean, readable GitHub Flavored Markdown in your browser."
+    "seoTitle": "HTML to Markdown Converter – Clean GFM | FileNimble",
+    "seoDescription": "Convert HTML documents and web snippets into clean, readable GitHub Flavored Markdown. Runs directly in your browser with no account and zero server uploads."
   },
   {
     "id": "xlsx_to_csv",
@@ -1725,8 +1725,8 @@
       "json-to-yaml",
       "json-to-xml"
     ],
-    "seoTitle": "Convert CSV to JSON Online | FileNimble",
-    "seoDescription": "Transform CSV and tabular data into clean, structured JSON in your browser with zero server uploads."
+    "seoTitle": "CSV to JSON Converter Free – In Browser | FileNimble",
+    "seoDescription": "Convert CSV and tabular data into clean, structured JSON right in your browser. Validate headers and download output privately with zero server uploads."
   },
   {
     "id": "json_to_csv",
@@ -1762,8 +1762,8 @@
       "json-to-yaml",
       "json-to-xml"
     ],
-    "seoTitle": "Convert JSON to CSV Online | FileNimble",
-    "seoDescription": "Convert JSON arrays or objects into standard RFC 4180 CSV with built-in formula injection protection."
+    "seoTitle": "JSON to CSV Converter – Safe for Excel | FileNimble",
+    "seoDescription": "Convert JSON arrays or objects to standard RFC 4180 CSV with built-in spreadsheet formula-injection protection. Fast, private browser-side conversion."
   },
   {
     "id": "json_to_yaml",
@@ -1799,8 +1799,8 @@
       "json-to-csv",
       "csv-to-json"
     ],
-    "seoTitle": "Convert JSON to YAML Online | FileNimble",
-    "seoDescription": "Convert JSON configuration files into clean, readable YAML with syntax validation and browser-side privacy."
+    "seoTitle": "JSON to YAML Converter Free – In Browser | FileNimble",
+    "seoDescription": "Convert JSON configuration files into clean, readable YAML with live syntax validation. Runs locally in your browser with no signup and zero uploads."
   },
   {
     "id": "yaml_to_json",
@@ -1837,8 +1837,8 @@
       "json-to-csv",
       "xml-to-json"
     ],
-    "seoTitle": "Convert YAML to JSON Online | FileNimble",
-    "seoDescription": "Convert YAML configurations, Kubernetes manifests, and Docker Compose files to JSON safely in your browser."
+    "seoTitle": "YAML to JSON Converter – Config & K8s | FileNimble",
+    "seoDescription": "Convert YAML configs, Kubernetes manifests, and Docker Compose files into valid JSON safely in your browser. Private local processing with no uploads."
   },
   {
     "id": "json_to_xml",
@@ -1874,8 +1874,8 @@
       "json-to-csv",
       "yaml-to-json"
     ],
-    "seoTitle": "Convert JSON to XML Online | FileNimble",
-    "seoDescription": "Transform JSON data into well-formed XML documents with customizable root tags and browser privacy."
+    "seoTitle": "JSON to XML Converter – Custom Root Tag | FileNimble",
+    "seoDescription": "Transform JSON data into well-formed XML documents with customizable root tags and clear validation. Fast, private conversion directly in your browser."
   },
   {
     "id": "xml_to_json",
@@ -1912,8 +1912,8 @@
       "xml-to-csv",
       "json-to-csv"
     ],
-    "seoTitle": "Convert XML to JSON Online | FileNimble",
-    "seoDescription": "Convert XML documents to JSON with strict XXE protection and Billion Laughs defense in your browser."
+    "seoTitle": "XML to JSON Converter – Safe XXE Guard | FileNimble",
+    "seoDescription": "Convert XML documents into structured JSON with strict XXE and Billion Laughs protection. Runs privately inside your browser with zero server uploads."
   },
   {
     "id": "xml_to_csv",
@@ -2372,8 +2372,8 @@
     "notes": "Phase 15C qualified and production-enabled; frontend availability is limited to this reviewed archive tool and zip-to-tar.",
     "title": "Convert TAR to ZIP",
     "description": "Convert an ordinary uncompressed TAR archive to a validated ZIP, preserving accepted file contents and relative paths.",
-    "seoTitle": "Convert TAR to ZIP | FileNimble",
-    "seoDescription": "Convert an ordinary uncompressed TAR archive to a validated ZIP, preserving accepted file contents and relative paths.",
+    "seoTitle": "TAR to ZIP Converter – Online Archive | FileNimble",
+    "seoDescription": "Convert uncompressed USTAR .tar archives into validated .zip files while preserving relative paths. Uses temporary server processing; expires in 1 hour.",
     "privacyLabel": "Secure server processing",
     "inputFormats": [
       "tar"
@@ -2402,8 +2402,8 @@
     "notes": "Phase 15C qualified and production-enabled; frontend availability is limited to this reviewed archive tool and tar-to-zip.",
     "title": "Convert ZIP to TAR",
     "description": "Convert a supported ZIP archive into an uncompressed TAR while validating member paths and expanded file sizes.",
-    "seoTitle": "Convert ZIP to TAR | FileNimble",
-    "seoDescription": "Convert a supported ZIP archive into an uncompressed TAR while validating member paths and expanded file sizes.",
+    "seoTitle": "ZIP to TAR Converter – Online Archive | FileNimble",
+    "seoDescription": "Convert supported stored or deflated .zip archives into uncompressed .tar files with path validation. Uses temporary server processing; expires in 1 hour.",
     "privacyLabel": "Secure server processing",
     "inputFormats": [
       "zip"
@@ -2449,9 +2449,23 @@
     "status": "planned",
     "indexable": false,
     "processingMode": "hybrid",
-    "inputFormats": ["txt", "pdf"],
-    "outputFormats": ["txt"],
-    "limits": { "maxFileBytes": 10485760, "maxBatchCount": 1, "allowedMimeTypes": ["application/pdf"], "allowedExtensions": ["pdf"] },
+    "inputFormats": [
+      "txt",
+      "pdf"
+    ],
+    "outputFormats": [
+      "txt"
+    ],
+    "limits": {
+      "maxFileBytes": 10485760,
+      "maxBatchCount": 1,
+      "allowedMimeTypes": [
+        "application/pdf"
+      ],
+      "allowedExtensions": [
+        "pdf"
+      ]
+    },
     "privacyLabel": "PDF text is extracted locally; submitted text is sent to FileNimble and the configured external AI provider only after consent.",
     "notes": "AI is disabled until provider credentials/configuration and quality, privacy, security and cost gates pass."
   },
@@ -2464,9 +2478,23 @@
     "status": "planned",
     "indexable": false,
     "processingMode": "hybrid",
-    "inputFormats": ["txt", "pdf"],
-    "outputFormats": ["txt"],
-    "limits": { "maxFileBytes": 10485760, "maxBatchCount": 1, "allowedMimeTypes": ["application/pdf"], "allowedExtensions": ["pdf"] },
+    "inputFormats": [
+      "txt",
+      "pdf"
+    ],
+    "outputFormats": [
+      "txt"
+    ],
+    "limits": {
+      "maxFileBytes": 10485760,
+      "maxBatchCount": 1,
+      "allowedMimeTypes": [
+        "application/pdf"
+      ],
+      "allowedExtensions": [
+        "pdf"
+      ]
+    },
     "privacyLabel": "PDF text is extracted locally; submitted text is sent to FileNimble and the configured external AI provider only after consent.",
     "notes": "AI is disabled until provider credentials/configuration and translation-quality, privacy, security and cost gates pass."
   },
@@ -2479,9 +2507,22 @@
     "status": "planned",
     "indexable": false,
     "processingMode": "hybrid",
-    "inputFormats": ["pdf"],
-    "outputFormats": ["md"],
-    "limits": { "maxFileBytes": 10485760, "maxBatchCount": 1, "allowedMimeTypes": ["application/pdf"], "allowedExtensions": ["pdf"] },
+    "inputFormats": [
+      "pdf"
+    ],
+    "outputFormats": [
+      "md"
+    ],
+    "limits": {
+      "maxFileBytes": 10485760,
+      "maxBatchCount": 1,
+      "allowedMimeTypes": [
+        "application/pdf"
+      ],
+      "allowedExtensions": [
+        "pdf"
+      ]
+    },
     "privacyLabel": "PDF text is extracted locally; submitted text is sent to FileNimble and the configured external AI provider only after consent.",
     "notes": "AI is disabled until provider credentials/configuration and structure-quality, privacy, security and cost gates pass."
   },
@@ -2492,7 +2533,7 @@
     "status": "planned",
     "indexable": false,
     "processingMode": "server",
-    "notes": "Qualified previously, but intentionally unavailable in the current production allowlist. Keep planned until OCR is separately approved and enabled.",
+    "notes": "FN-120 qualified: English PNG/JPEG OCR; server-side, 10 MiB/4 MP. Quality, security, output and license gates passed.",
     "title": "Extract English Text from an Image",
     "description": "Recognize printed English text in a PNG or JPEG with temporary server-side Tesseract OCR.",
     "inputFormats": [
@@ -2515,7 +2556,6 @@
     "privacyLabel": "Temporary server processing",
     "seoTitle": "Extract English Text from an Image | FileNimble",
     "seoDescription": "Recognize printed English text in a PNG or JPEG with temporary server-side Tesseract OCR.",
-    "notes": "FN-120 qualified: English PNG/JPEG OCR; server-side, 10 MiB/4 MP. Quality, security, output and license gates passed.",
     "relatedTools": [
       "pdf-to-text",
       "ocr-pdf"

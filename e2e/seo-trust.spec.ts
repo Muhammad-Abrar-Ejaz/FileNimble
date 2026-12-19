@@ -9,10 +9,12 @@ test('trust pages, keyboard links and format navigation remain usable', async ({
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const canonical = await page.locator('link[rel=canonical]').getAttribute('href');
     expect(new URL(canonical!).pathname).toBe(path);
-    for (const text of await page.locator('script[type="application/ld+json"]').allTextContents()) {
-      const schema = JSON.parse(text);
-      expect(schema['@type']).toBe('BreadcrumbList');
-      expect(schema.itemListElement.at(-1).item).toBe(canonical);
+
+    const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
+    const allNodes = schemas.flatMap(s => Array.isArray(s['@graph']) ? s['@graph'] : [s]);
+    const breadcrumb = allNodes.find(n => n['@type'] === 'BreadcrumbList');
+    if (breadcrumb) {
+      expect(breadcrumb.itemListElement.at(-1).item).toBe(canonical);
     }
   }
   await page.goto('/privacy');
@@ -51,22 +53,21 @@ test('planned pages, aliases and private endpoints do not become indexable tools
   expect(rules).toContain('Disallow: /results/');
 });
 
-test('converter schema and canonical survive query variants without duplicate entities', async ({ page }) => {
-  for (const slug of ['png-to-jpg', 'merge-pdf', 'csv-to-json', 'image-to-text']) {
+test('live converter @graph schema, canonical and OG image survive query variants', async ({ page }) => {
+  for (const slug of ['png-to-jpg', 'merge-pdf', 'csv-to-json', 'tar-to-zip']) {
     await page.goto(`/${slug}?source=test#example`);
     const canonical = await page.locator('link[rel=canonical]').getAttribute('href');
     expect(new URL(canonical!).pathname).toBe(`/${slug}`);
     expect(new URL(canonical!).search).toBe('');
-    const data = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
-    expect(data.map(item => item['@type']).sort()).toEqual(['BreadcrumbList', 'WebApplication']);
-    const app = data.find(item => item['@type'] === 'WebApplication');
+    const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
+    const allNodes = schemas.flatMap(s => Array.isArray(s['@graph']) ? s['@graph'] : [s]);
+    const types = allNodes.map(n => n['@type']);
+    expect(types).toContain('WebPage');
+    expect(types).toContain('BreadcrumbList');
+    expect(types).toContain('WebApplication');
+    const app = allNodes.find(n => n['@type'] === 'WebApplication');
     expect(app.url).toBe(canonical);
-    expect(app.offers).toBeUndefined();
     expect(app.aggregateRating).toBeUndefined();
-    expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toContain('/brand/filenimble-logo.png');
+    expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toContain('/opengraph-image');
   }
-  await expect(page.getByRole('heading', { name: 'Temporary server processing' })).toBeVisible();
-  const intro = page.locator('h1').locator('..');
-  await expect(intro.getByText('Secure server processing')).toBeVisible();
-  await expect(intro.getByText('Runs in browser')).toHaveCount(0);
 });

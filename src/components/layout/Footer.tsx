@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
-import { CATEGORIES } from "@/config/categories";
 import { ShieldCheck, Heart, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -42,47 +41,38 @@ export function Footer({ className }: FooterProps) {
             </div>
           </div>
 
-          {/* Column 1: Popular Categories */}
+          {/* Column 1: Popular Tools */}
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-text-strong mb-4">
-              File Categories
+              Popular Tools
             </h2>
             <ul className="space-y-2.5 text-xs text-text-muted">
-              {Object.values(CATEGORIES).slice(0, 6).map((cat) => (
-                <li key={cat.id}>
-                  <a
-                    href={`/#${cat.id}`}
-                    className="hover:text-primary transition-colors inline-block"
-                  >
-                    {cat.name}
-                  </a>
-                </li>
-              ))}
+              <li><Link href="/merge-pdf" className="hover:text-primary transition-colors inline-block">Merge PDF</Link></li>
+              <li><Link href="/split-pdf" className="hover:text-primary transition-colors inline-block">Split PDF</Link></li>
+              <li><Link href="/pdf-to-jpg" className="hover:text-primary transition-colors inline-block">PDF to JPG</Link></li>
+              <li><Link href="/jpg-to-png" className="hover:text-primary transition-colors inline-block">JPG to PNG</Link></li>
+              <li><Link href="/image-compress" className="hover:text-primary transition-colors inline-block">Compress Image</Link></li>
+              <li><Link href="/csv-to-json" className="hover:text-primary transition-colors inline-block">CSV to JSON</Link></li>
             </ul>
           </div>
 
-          {/* Column 2: More Categories */}
+          {/* Column 2: Format Guides */}
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-text-strong mb-4">
-              Advanced Tools
+              Format Guides
             </h2>
             <ul className="space-y-2.5 text-xs text-text-muted">
-              {Object.values(CATEGORIES).slice(6).map((cat) => (
-                <li key={cat.id}>
-                  <a
-                    href={`/#${cat.id}`}
-                    className="hover:text-primary transition-colors inline-block"
-                  >
-                    {cat.name}
-                  </a>
-                </li>
-              ))}
+              <li><Link href="/formats/pdf" className="hover:text-primary transition-colors inline-block">PDF Tools &amp; Guide</Link></li>
+              <li><Link href="/formats/png" className="hover:text-primary transition-colors inline-block">PNG Tools &amp; Guide</Link></li>
+              <li><Link href="/formats/jpg" className="hover:text-primary transition-colors inline-block">JPG Tools &amp; Guide</Link></li>
+              <li><Link href="/formats/webp" className="hover:text-primary transition-colors inline-block">WebP Tools &amp; Guide</Link></li>
+              <li><Link href="/formats/json" className="hover:text-primary transition-colors inline-block">JSON Tools &amp; Guide</Link></li>
               <li>
                 <Link
                   href="/tools"
                   className="text-primary font-medium hover:underline inline-flex items-center gap-1"
                 >
-                  <Sparkles size={11} /> Browse available tools
+                  <Sparkles size={11} aria-hidden="true" /> Browse available tools
                 </Link>
               </li>
             </ul>

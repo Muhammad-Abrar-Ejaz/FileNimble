@@ -1,8 +1,9 @@
 import { toolMetadata } from '@/lib/seo';
-import { ToolSeo } from '@/components/seo/PageSeo';
+import { ToolPageSeo } from '@/components/seo/PageSeo';
 import { getToolBySlug } from "@/lib/registry";
 import { PngToJpgConverterClient } from "@/components/converter/PngToJpgConverterClient";
 import { RelatedTools } from "@/components/tools/RelatedTools";
+import { WhyFileNimble } from "@/components/seo/WhyFileNimble";
 import { AdSlot } from "@/components/ads";
 import {
   Sliders,
@@ -48,7 +49,7 @@ export default function PngToJpgPage() {
 
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-      <ToolSeo slug="png-to-jpg" />
+      <ToolPageSeo slug="png-to-jpg" />
       {/* Schema.org Structured Data */}
 
       {/* 1. Core Converter Component */}
@@ -200,6 +201,8 @@ export default function PngToJpgPage() {
           ))}
         </div>
       </section>
+
+      <WhyFileNimble mode="client" toolLabel="PNG to JPG Converter" />
 
       {/* 5. Related Tools Section */}
       {currentTool && (

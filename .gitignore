@@ -7,6 +7,37 @@
 *.key
 *.p12
 *.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_dsa
+id_dsa.*
+id_ecdsa
+id_ecdsa.*
+id_ed25519
+id_ed25519.*
+
+# Local cloud identities, credential stores, and infrastructure state
+.ssh/
+.oci/
+.aws/
+.vercel/
+.kube/
+.terraform/
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+/credentials.json
+/credentials.*.json
+/service-account*.json
+/service_account*.json
+*-firebase-adminsdk-*.json
 
 node_modules/
 .next/
@@ -60,3 +91,6 @@ __pycache__/
 .ruff_cache/
 .venv/
 *.pyc
+
+# Local Netlify folder
+.netlify

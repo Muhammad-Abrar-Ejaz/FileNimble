@@ -1,0 +1,2 @@
+# Git hooks must retain Unix newlines on Windows checkouts.
+.githooks/* text eol=lf

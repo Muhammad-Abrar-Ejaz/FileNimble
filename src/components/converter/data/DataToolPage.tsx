@@ -1,8 +1,9 @@
 import { toolMetadata } from '@/lib/seo';
-import { ToolSeo } from '@/components/seo/PageSeo';
+import { ToolPageSeo } from '@/components/seo/PageSeo';
 import { getDataToolBySlug } from '@/config/dataTools';
 import { getToolBySlug } from '@/lib/registry';
 import { RelatedTools } from '@/components/tools/RelatedTools';
+import { WhyFileNimble } from '@/components/seo/WhyFileNimble';
 import { DataConverterClient } from './DataConverterClient';
 import { AdSlot } from '@/components/ads';
 
@@ -14,7 +15,7 @@ export function DataToolPage({ slug }: { slug: string }) {
 
   return (
     <div className="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:px-6">
-      <ToolSeo slug={slug} />
+      <ToolPageSeo slug={slug} />
       <DataConverterClient tool={content} />
       <AdSlot placement="tool-after-converter" format="horizontal" tool={tool} />
 
@@ -34,6 +35,8 @@ export function DataToolPage({ slug }: { slug: string }) {
           ))}
         </ol>
       </section>
+
+      <WhyFileNimble mode="client" toolLabel={content.title} />
 
       <section className="mx-auto max-w-4xl space-y-4">
         <h2 className="text-2xl font-bold text-text-primary">{content.heading}</h2>

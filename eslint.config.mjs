@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/pdfjs/**", // Generated, unmodified vendor assets copied from node_modules.
+    "tmp/**", // Local scratch worktrees, fixtures, and temporary artifacts.
   ]),
 ]);
 

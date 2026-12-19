@@ -18,5 +18,19 @@ export const MEDIA_TOOLS: DocumentTool[] = specs.map(spec => ({
   ...spec, maxFileMiB: spec.extension === 'tar' || spec.extension === 'zip' ? 10 : 25,
   processingLimits: spec.limitations,
   steps: [`Select one supported .${spec.extension} file and read the limits below.`, 'Choose Upload and convert to start temporary server processing. You can cancel while it runs.', `Download the validated .${spec.output} result before its one-hour expiry and review the contents.`],
-  faqs: [{ q: spec.question, a: spec.answer }, { q: 'Where is my file processed?', a: 'This tool uploads to temporary server storage only when you start conversion. Isolated workers process it; results expire one hour after completion. Cleanup can be delayed by outages. Clear files requests early deletion.' }],
+  faqs: [
+    { q: spec.question, a: spec.answer },
+    { q: 'Where is my file processed?', a: 'This tool uploads to temporary server storage only when you start conversion. Isolated workers process it; results expire one hour after completion. Cleanup can be delayed by outages. Clear files requests early deletion.' },
+    ...(spec.slug === 'tar-to-zip'
+      ? [
+          { q: 'What are the archive size and entry limits?', a: 'Up to 10 MiB upload, 100 entries, 8 MiB per file, and 24 MiB expanded total. Output ZIP files are capped at 32 MiB.' },
+          { q: 'Are TAR.GZ or encrypted archives supported?', a: 'No. Only uncompressed USTAR-compatible .tar files with simple ASCII paths are supported. Nested archives, symlinks, and extended PAX metadata are rejected.' },
+        ]
+      : spec.slug === 'zip-to-tar'
+      ? [
+          { q: 'What are the ZIP size and entry limits?', a: 'Up to 10 MiB upload, 100 entries, 8 MiB per file, and 24 MiB expanded total. Output TAR files are capped at 32 MiB.' },
+          { q: 'Are relative paths preserved inside the TAR?', a: 'Yes. Accepted files and directories keep their relative ASCII paths, while ownership, permissions, and timestamps are normalized.' },
+        ]
+      : []),
+  ],
 }));

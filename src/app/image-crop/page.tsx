@@ -1,8 +1,9 @@
 import { toolMetadata } from '@/lib/seo';
-import { ToolSeo } from '@/components/seo/PageSeo';
+import { ToolPageSeo } from '@/components/seo/PageSeo';
 import { getToolBySlug } from '@/lib/registry';
 import { SharedImageConverterClient } from '@/components/converter';
 import { RelatedTools } from '@/components/tools/RelatedTools';
+import { WhyFileNimble } from '@/components/seo/WhyFileNimble';
 import { AdSlot } from '@/components/ads';
 import { HelpCircle } from 'lucide-react';
 
@@ -24,11 +25,15 @@ export default function ImageCropPage() {
       q: 'Are my photos uploaded to any server?',
       a: 'No. The visual cropper and canvas cropping pipeline run 100% locally on your device in your web browser. Your images remain completely private.',
     },
+    {
+      q: 'Which image formats can I crop?',
+      a: 'JPG, JPEG, PNG, and WebP images up to 50 MiB are supported. Output is saved as a lossless PNG directly from your browser.',
+    },
   ];
 
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-      <ToolSeo slug="image-crop" />
+      <ToolPageSeo slug="image-crop" />
       <SharedImageConverterClient
         toolTitle="Image Cropper"
         toolDescription="Crop images visually with preset aspect ratios and exact pixel dimensions. Private and free."
@@ -112,6 +117,8 @@ export default function ImageCropPage() {
           ))}
         </div>
       </section>
+
+      <WhyFileNimble mode="client" toolLabel="Image Cropper" />
 
       {currentTool?.relatedTools && currentTool.relatedTools.length > 0 && (
         <section className="max-w-5xl mx-auto border-t border-slate-200 dark:border-slate-800 pt-12">

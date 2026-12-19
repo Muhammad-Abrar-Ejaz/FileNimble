@@ -34,6 +34,20 @@ npm run test
 npm run build
 ```
 
+Secret scanning runs in GitHub Actions for pushes, pull requests, and weekly checks.
+It scans all fetched Git history with checksum-verified Gitleaks and redacts findings.
+With [Gitleaks](https://github.com/gitleaks/gitleaks) installed, scan locally before publishing:
+
+```bash
+gitleaks git . --log-opts="--all --full-history" --redact=100 --ignore-gitleaks-allow
+chmod +x .githooks/pre-push
+git config --local core.hooksPath .githooks
+```
+
+The optional push guard rejects bulk pushes and history containing private documentation
+or credential files. Publish one explicitly named branch at a time. Local environment
+files, cloud credentials, and private notes must stay outside version control.
+
 Playwright browser tests can be run with:
 
 ```bash

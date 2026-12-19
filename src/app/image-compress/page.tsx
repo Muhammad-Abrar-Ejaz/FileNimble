@@ -1,8 +1,9 @@
 import { toolMetadata } from '@/lib/seo';
-import { ToolSeo } from '@/components/seo/PageSeo';
+import { ToolPageSeo } from '@/components/seo/PageSeo';
 import { getToolBySlug } from '@/lib/registry';
 import { SharedImageConverterClient } from '@/components/converter';
 import { RelatedTools } from '@/components/tools/RelatedTools';
+import { WhyFileNimble } from '@/components/seo/WhyFileNimble';
 import { AdSlot } from '@/components/ads';
 import { HelpCircle, AlertCircle } from 'lucide-react';
 
@@ -32,7 +33,7 @@ export default function ImageCompressPage() {
 
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-      <ToolSeo slug="image-compress" />
+      <ToolPageSeo slug="image-compress" />
       <SharedImageConverterClient
         toolTitle="Image Compressor"
         toolDescription="Shrink image file size with real-time quality control. Fast, private, and 100% browser-based."
@@ -137,6 +138,8 @@ export default function ImageCompressPage() {
           ))}
         </div>
       </section>
+
+      <WhyFileNimble mode="client" toolLabel="Image Compressor" />
 
       {currentTool?.relatedTools && currentTool.relatedTools.length > 0 && (
         <section className="max-w-5xl mx-auto border-t border-slate-200 dark:border-slate-800 pt-12">
