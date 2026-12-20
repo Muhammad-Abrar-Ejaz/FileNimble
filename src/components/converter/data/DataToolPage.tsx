@@ -5,6 +5,7 @@ import { getToolBySlug } from '@/lib/registry';
 import { RelatedTools } from '@/components/tools/RelatedTools';
 import { DataConverterClient } from './DataConverterClient';
 import { AdSlot } from '@/components/ads';
+import { WhyFileNimble } from '@/components/seo/WhyFileNimble';
 
 export const dataToolMetadata = toolMetadata;
 
@@ -55,6 +56,8 @@ export function DataToolPage({ slug }: { slug: string }) {
           applications such as Microsoft Excel and Google Sheets.
         </p>
       </section>
+
+      <WhyFileNimble mode="client" toolLabel={content.title} />
 
       <section className="mx-auto max-w-4xl space-y-4">
         <h2 className="text-2xl font-bold text-text-primary">Frequently Asked Questions</h2>

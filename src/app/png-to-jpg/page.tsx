@@ -1,5 +1,6 @@
 import { toolMetadata } from '@/lib/seo';
 import { ToolPageSeo } from '@/components/seo/PageSeo';
+import { WhyFileNimble } from '@/components/seo/WhyFileNimble';
 import { getToolBySlug } from "@/lib/registry";
 import { PngToJpgConverterClient } from "@/components/converter/PngToJpgConverterClient";
 import { RelatedTools } from "@/components/tools/RelatedTools";
@@ -174,6 +175,8 @@ export default function PngToJpgPage() {
       </section>
 
       {/* 4. Frequently Asked Questions */}
+      <WhyFileNimble mode="client" toolLabel="PNG to JPG" />
+
       <section className="max-w-4xl mx-auto" aria-labelledby="faq-heading">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary mb-2">

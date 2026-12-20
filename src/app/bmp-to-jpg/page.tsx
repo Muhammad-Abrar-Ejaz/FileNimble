@@ -1,5 +1,6 @@
 import { toolMetadata } from '@/lib/seo';
 import { ToolPageSeo } from '@/components/seo/PageSeo';
+import { WhyFileNimble } from '@/components/seo/WhyFileNimble';
 import { getToolBySlug } from '@/lib/registry';
 import { SharedImageConverterClient } from '@/components/converter';
 import { RelatedTools } from '@/components/tools/RelatedTools';
@@ -147,6 +148,8 @@ export default function BmpToJpgPage() {
           </table>
         </div>
       </section>
+
+      <WhyFileNimble mode="client" toolLabel="BMP to JPG" />
 
       {/* FAQ Accordions */}
       <section className="max-w-4xl mx-auto space-y-6" aria-labelledby="faq-heading">

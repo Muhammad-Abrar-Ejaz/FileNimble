@@ -36,7 +36,8 @@ export const DATA_TOOLS: DataToolConfig[] = [
     faqs: [
       { q: 'Is my CSV data uploaded to a server?', a: 'No. The conversion runs entirely inside your web browser using JavaScript. Your files never leave your computer.' },
       { q: 'How does it handle different delimiters?', a: 'The parser auto-detects standard delimiters (comma, semicolon, tab, pipe) or lets you select one explicitly.' },
-      { q: 'Are numbers and booleans automatically parsed?', a: 'Yes. Numeric values, booleans (true/false), and nulls are converted to their native JSON types automatically.' }
+      { q: 'Are numbers and booleans automatically parsed?', a: 'Yes. Numeric values, booleans (true/false), and nulls are converted to their native JSON types automatically.' },
+      { q: 'What is the maximum CSV file size?', a: 'Files up to 10 MiB, 50,000 rows, and 1,000 columns are supported directly in your browser without signup.' }
     ],
     related: ['json-to-csv', 'csv-to-xlsx', 'json-to-yaml', 'json-to-xml']
   },
@@ -60,7 +61,8 @@ export const DATA_TOOLS: DataToolConfig[] = [
     faqs: [
       { q: 'How does formula injection protection work?', a: 'Cell values starting with dangerous formula prefixes (=, +, -, @, \\t, \\r) are automatically prefixed with a single quote (\') to prevent execution when opened in spreadsheet software.' },
       { q: 'How are nested objects handled?', a: 'Nested object keys are flattened using dot notation (for example, person.name), and arrays are represented as JSON strings.' },
-      { q: 'Can I convert large JSON arrays?', a: 'Yes, up to 10 MiB of JSON data is safely processed in memory within your browser.' }
+      { q: 'Can I convert large JSON arrays?', a: 'Yes, up to 10 MiB of JSON data is safely processed in memory within your browser.' },
+      { q: 'Is the CSV compatible with Excel and Google Sheets?', a: 'Yes. Output follows RFC 4180 UTF-8 CSV standards and opens cleanly in Excel, Google Sheets, and database importers.' }
     ],
     related: ['csv-to-json', 'json-to-xlsx', 'json-to-yaml', 'json-to-xml']
   },
@@ -83,7 +85,9 @@ export const DATA_TOOLS: DataToolConfig[] = [
     ],
     faqs: [
       { q: 'Does this converter execute arbitrary YAML code?', a: 'No. The conversion uses strict safe parsing and stringification with all custom tags and code execution disabled.' },
-      { q: 'Is my configuration data kept private?', a: 'Yes. Processing occurs 100% inside your browser session. No data is sent over the network.' }
+      { q: 'Is my configuration data kept private?', a: 'Yes. Processing occurs 100% inside your browser session. No data is sent over the network.' },
+      { q: 'What indentation does the YAML output use?', a: 'Output uses clean 2-space indentation for readability and compatibility with common DevOps and CI/CD tools.' },
+      { q: 'What is the maximum file size and nesting depth?', a: 'JSON files up to 10 MiB and 25 nesting levels are supported locally with no account required.' }
     ],
     related: ['yaml-to-json', 'json-to-xml', 'json-to-csv', 'csv-to-json']
   },
@@ -106,7 +110,9 @@ export const DATA_TOOLS: DataToolConfig[] = [
     ],
     faqs: [
       { q: 'Are multiple YAML documents supported?', a: 'Standard single documents and multi-item lists are fully supported.' },
-      { q: 'Can I format or minify the resulting JSON?', a: 'Yes. Output is neatly formatted with 2-space indentation by default for easy inspection.' }
+      { q: 'Can I format or minify the resulting JSON?', a: 'Yes. Output is neatly formatted with 2-space indentation by default for easy inspection.' },
+      { q: 'Does it work with Kubernetes and Docker Compose YAML?', a: 'Yes. Standard single-document manifests and Compose configs convert cleanly to JSON in your browser.' },
+      { q: 'Are my YAML files uploaded anywhere?', a: 'No. Parsing and conversion run entirely in browser memory with zero server uploads.' }
     ],
     related: ['json-to-yaml', 'json-to-xml', 'json-to-csv', 'xml-to-json']
   },
@@ -129,7 +135,9 @@ export const DATA_TOOLS: DataToolConfig[] = [
     ],
     faqs: [
       { q: 'What root element is used?', a: 'If your JSON does not have a single top-level key, elements are wrapped in a standard <root> container.' },
-      { q: 'How are JSON arrays represented in XML?', a: 'Array elements are wrapped in repeated <item> child tags under their parent container.' }
+      { q: 'How are JSON arrays represented in XML?', a: 'Array elements are wrapped in repeated <item> child tags under their parent container.' },
+      { q: 'Can I customize the root XML tag name?', a: 'Yes. Choose your own root element name before converting, or keep the default <root> wrapper.' },
+      { q: 'Is my JSON data kept private?', a: 'Yes. Everything is validated and converted locally in your browser with no server uploads.' }
     ],
     related: ['xml-to-json', 'json-to-yaml', 'json-to-csv', 'yaml-to-json']
   },
@@ -152,7 +160,9 @@ export const DATA_TOOLS: DataToolConfig[] = [
     ],
     faqs: [
       { q: 'How does FileNimble protect against XXE attacks?', a: 'Our parser disables all external entity resolution and actively inspects documents to reject any <!DOCTYPE or <!ENTITY declarations referencing external resources.' },
-      { q: 'Are XML attributes preserved?', a: 'Yes. Attributes are parsed and stored with the standard @_ prefix in the JSON structure.' }
+      { q: 'Are XML attributes preserved?', a: 'Yes. Attributes are parsed and stored with the standard @_ prefix in the JSON structure.' },
+      { q: 'What happens if the XML is malformed?', a: 'Invalid or unclosed tags are rejected with a clear error message instead of returning broken JSON.' },
+      { q: 'Are XML files uploaded to a server?', a: 'No. Hardened XML parsing runs directly in your browser memory with zero server uploads.' }
     ],
     related: ['json-to-xml', 'json-to-yaml', 'xml-to-csv', 'json-to-csv']
   },
@@ -175,7 +185,9 @@ export const DATA_TOOLS: DataToolConfig[] = [
     ],
     faqs: [
       { q: 'Is GitHub Flavored Markdown (GFM) supported?', a: 'Yes. Tables, strikethrough, autolinks, code blocks, and task lists are fully supported.' },
-      { q: 'Does the output include styling?', a: 'You can choose to download a complete HTML5 document with clean, responsive typography or copy the raw HTML snippet.' }
+      { q: 'Does the output include styling?', a: 'You can choose to download a complete HTML5 document with clean, responsive typography or copy the raw HTML snippet.' },
+      { q: 'Does it strip unsafe scripts and inline handlers?', a: 'Yes. Executable JavaScript, iframes, and hostile event handlers are sanitized to help protect against XSS.' },
+      { q: 'Are my Markdown files uploaded anywhere?', a: 'No. Rendering and sanitization run completely inside your browser with no account required.' }
     ],
     related: ['html-to-markdown', 'markdown-to-pdf', 'markdown-to-docx', 'docx-to-markdown']
   },
@@ -198,7 +210,9 @@ export const DATA_TOOLS: DataToolConfig[] = [
     ],
     faqs: [
       { q: 'Can I paste HTML copied from websites or emails?', a: 'Yes. You can paste HTML snippets directly into the editor and convert them to clean Markdown immediately.' },
-      { q: 'Are image tags and links preserved?', a: 'Yes. Standard image and anchor tags are converted to Markdown image and link syntax.' }
+      { q: 'Are image tags and links preserved?', a: 'Yes. Standard image and anchor tags are converted to Markdown image and link syntax.' },
+      { q: 'Does it support converting HTML tables and lists?', a: 'Yes. Headings, ordered and unordered lists, blockquotes, code blocks, and standard markup convert cleanly.' },
+      { q: 'Is my HTML kept private in the browser?', a: 'Yes. Conversion runs locally using JavaScript with zero server uploads and no signup required.' }
     ],
     related: ['markdown-to-html', 'markdown-to-pdf', 'markdown-to-docx', 'docx-to-markdown']
   },
@@ -222,7 +236,8 @@ export const DATA_TOOLS: DataToolConfig[] = [
     faqs: [
       { q: 'Is my data uploaded to any server?', a: 'No. The conversion runs entirely on your device inside your web browser. FileNimble does not upload your files for this conversion.' },
       { q: 'How are embedded tabs in CSV values handled?', a: 'Because tabs serve as column delimiters in TSV, embedded tab characters within values are safely replaced with spaces to prevent column misalignment.' },
-      { q: 'Can I paste CSV directly from Excel or Google Sheets?', a: 'Yes. You can paste spreadsheet text directly into the text editor tab and convert it to TSV instantly.' }
+      { q: 'Can I paste CSV directly from Excel or Google Sheets?', a: 'Yes. You can paste spreadsheet text directly into the text editor tab and convert it to TSV instantly.' },
+      { q: 'What is the maximum CSV file size supported?', a: 'Files up to 10 MiB, 50,000 rows, and 1,000 columns can be converted directly in your browser without creating an account.' }
     ],
     related: ['tsv-to-csv', 'csv-to-json', 'json-to-csv', 'xml-to-csv']
   },
@@ -246,7 +261,8 @@ export const DATA_TOOLS: DataToolConfig[] = [
     faqs: [
       { q: 'Does TSV to CSV protect against spreadsheet formula injection?', a: 'Yes. Cells starting with dangerous characters (=, +, -, @) are automatically prefixed with a single quote to prevent code execution when opened in Excel or Google Sheets.' },
       { q: 'Are my files uploaded to FileNimble servers?', a: 'No. The conversion runs locally in your browser; FileNimble does not upload the selected file for this conversion.' },
-      { q: 'How are fields with commas formatted in the CSV output?', a: 'Any field containing a comma, quotation mark, or newline is automatically enclosed in double quotes according to the RFC 4180 standard.' }
+      { q: 'How are fields with commas formatted in the CSV output?', a: 'Any field containing a comma, quotation mark, or newline is automatically enclosed in double quotes according to the RFC 4180 standard.' },
+      { q: 'What is the maximum TSV file size supported?', a: 'Files up to 10 MiB, 50,000 rows, and 1,000 columns are converted in browser memory with no signup required.' }
     ],
     related: ['csv-to-tsv', 'csv-to-json', 'json-to-csv', 'html-table-to-csv']
   },
@@ -270,7 +286,8 @@ export const DATA_TOOLS: DataToolConfig[] = [
     faqs: [
       { q: 'Can I paste HTML copied from Developer Tools (Inspect Element)?', a: 'Yes. You can copy an outerHTML table element directly from your browser developer tools and paste it into the editor.' },
       { q: 'Does it support both table headers (th) and data cells (td)?', a: 'Yes. Header rows (th) become the header row in the CSV output, and data cells (td) become the data rows.' },
-      { q: 'Is my HTML transmitted to any server?', a: 'No. The extraction runs entirely in your local browser using client-side DOM parsing. Your data is not uploaded.' }
+      { q: 'Is my HTML transmitted to any server?', a: 'No. The extraction runs entirely in your local browser using client-side DOM parsing. Your data is not uploaded.' },
+      { q: 'What happens if an HTML snippet contains multiple tables?', a: 'The converter extracts the primary table found in the snippet and formats it as RFC 4180 CSV, flattening nested table cells to plain text.' }
     ],
     related: ['html-to-markdown', 'csv-to-json', 'csv-to-tsv', 'xml-to-csv']
   },
@@ -294,7 +311,8 @@ export const DATA_TOOLS: DataToolConfig[] = [
     faqs: [
       { q: 'How does it protect against XML External Entity (XXE) vulnerabilities?', a: 'External entity declarations, SYSTEM/PUBLIC external DTDs, and recursive entity definitions are blocked during security preflight to guarantee safety.' },
       { q: 'Are XML attributes converted into columns?', a: 'Yes. Both element attributes and child elements are mapped to spreadsheet columns in the CSV output.' },
-      { q: 'Is my XML data uploaded to any server?', a: 'No. All parsing and conversion takes place entirely inside your web browser. FileNimble does not upload your files for this conversion.' }
+      { q: 'Is my XML data uploaded to any server?', a: 'No. All parsing and conversion takes place entirely inside your web browser. FileNimble does not upload your files for this conversion.' },
+      { q: 'What is the maximum XML file size supported?', a: 'XML files up to 10 MiB and 50,000 rows can be converted locally in your browser with formula injection protection enabled by default.' }
     ],
     related: ['xml-to-json', 'json-to-xml', 'json-to-csv', 'csv-to-json']
   }

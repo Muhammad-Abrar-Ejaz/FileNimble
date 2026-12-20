@@ -1,5 +1,3 @@
-/**
- * SEO components — StructuredData, EditorialSection, FAQAccordion
- * Implemented in Phase 2+ (FN-038, FN-039)
- */
-export {};
+export { WhyFileNimble } from './WhyFileNimble';
+export { Breadcrumbs, JsonLd, ToolPageSeo, ToolSeo } from './PageSeo';
+export { TrustPage } from './TrustPage';
