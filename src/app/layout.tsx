@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  other: {
+    "google-adsense-account": "ca-pub-6899444969827392",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
