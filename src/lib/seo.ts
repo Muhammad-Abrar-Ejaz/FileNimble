@@ -17,10 +17,25 @@ export function canonicalUrl(path = '/') {
 export function pageMetadata(path: string, title: string, description: string, index = true): Metadata {
   const url = canonicalUrl(path);
   return {
-    title, description, alternates: { canonical: url }, robots: { index, follow: true },
-    openGraph: { type: 'website', title, description, url, siteName: siteConfig.name,
-      images: [{ url: canonicalUrl(siteConfig.ogImage), alt: 'FileNimble logo' }] },
-    twitter: { card: 'summary', title, description, images: [canonicalUrl(siteConfig.ogImage)] },
+    title,
+    description,
+    alternates: { canonical: url },
+    robots: { index, follow: true },
+    openGraph: {
+      type: 'website',
+      locale: 'en_US',
+      title,
+      description,
+      url,
+      siteName: siteConfig.name,
+      images: [{ url: canonicalUrl(siteConfig.ogImage), width: 1200, height: 630, alt: `${siteConfig.name} — ${siteConfig.tagline}` }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [canonicalUrl(siteConfig.ogImage)],
+    },
   };
 }
 
