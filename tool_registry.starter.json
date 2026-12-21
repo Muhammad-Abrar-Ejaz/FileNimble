@@ -407,19 +407,73 @@
     "id": "flatten_pdf",
     "slug": "flatten-pdf",
     "category": "pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side AcroForm flattening via pdf-lib. Rejects encrypted, signed, scripted, or portfolio PDFs.",
+    "title": "Flatten PDF Forms",
+    "description": "Flatten interactive PDF form fields into static page content directly in your browser.",
+    "inputFormats": [
+      "pdf"
+    ],
+    "outputFormats": [
+      "pdf"
+    ],
+    "limits": {
+      "maxFileBytes": 26214400,
+      "maxBatchCount": 1,
+      "allowedExtensions": [
+        "pdf"
+      ],
+      "allowedMimeTypes": [
+        "application/pdf"
+      ]
+    },
+    "relatedTools": [
+      "remove-pdf-metadata",
+      "merge-pdf",
+      "split-pdf",
+      "rotate-pdf"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Flatten PDF Forms Online – Free & Private | FileNimble",
+    "seoDescription": "Convert editable PDF form fields into static content locally in your browser with zero server uploads."
   },
   {
     "id": "remove_pdf_metadata",
     "slug": "remove-pdf-metadata",
     "category": "pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side Info dictionary and XMP metadata removal via pdf-lib. Max 1 file, 25 MiB, 200 pages.",
+    "title": "Remove PDF Metadata",
+    "description": "Strip Title, Author, Subject, Keywords, Creator, Producer, timestamps, and XMP metadata from PDFs in your browser.",
+    "inputFormats": [
+      "pdf"
+    ],
+    "outputFormats": [
+      "pdf"
+    ],
+    "limits": {
+      "maxFileBytes": 26214400,
+      "maxBatchCount": 1,
+      "allowedExtensions": [
+        "pdf"
+      ],
+      "allowedMimeTypes": [
+        "application/pdf"
+      ]
+    },
+    "relatedTools": [
+      "flatten-pdf",
+      "merge-pdf",
+      "split-pdf",
+      "organize-pdf"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Remove PDF Metadata Online – Strip Author & Info | FileNimble",
+    "seoDescription": "Remove PDF document Info fields and XMP metadata streams locally in your browser before sharing files."
   },
   {
     "id": "image_to_pdf",
@@ -594,10 +648,37 @@
     "id": "svg_to_pdf",
     "slug": "svg-to-pdf",
     "category": "to_pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side sanitized SVG rasterization embedded into PDF via pdf-lib. Max 1 file, 5 MiB.",
+    "title": "SVG to PDF Converter",
+    "description": "Sanitize and convert vector SVG graphics into clean PDF pages locally in your browser.",
+    "inputFormats": [
+      "svg"
+    ],
+    "outputFormats": [
+      "pdf"
+    ],
+    "limits": {
+      "maxFileBytes": 5242880,
+      "maxBatchCount": 1,
+      "allowedExtensions": [
+        "svg"
+      ],
+      "allowedMimeTypes": [
+        "image/svg+xml"
+      ]
+    },
+    "relatedTools": [
+      "svg-to-png",
+      "svg-to-jpg",
+      "image-to-pdf",
+      "merge-pdf"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Convert SVG to PDF Online – Free & Private | FileNimble",
+    "seoDescription": "Convert SVG files to PDF pages in your browser with safe script sanitization, page sizing, and margin controls."
   },
   {
     "id": "word_to_pdf",
@@ -639,13 +720,13 @@
     "id": "txt_to_pdf",
     "slug": "txt-to-pdf",
     "category": "to_pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "server",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling.",
-    "privacyLabel": "Secure server processing",
-    "title": "Convert Plain Text TXT to PDF",
-    "description": "Convert plain text files into clean, paginated PDF documents.",
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side plain text to paginated PDF via pdf-lib StandardFonts.Helvetica. Max 2 MiB, 200 pages.",
+    "privacyLabel": "Runs in browser",
+    "title": "TXT to PDF Converter",
+    "description": "Convert plain text (.txt) files into clean, selectable paginated PDF documents locally in your browser.",
     "inputFormats": [
       "txt"
     ],
@@ -655,20 +736,21 @@
     "limits": {
       "maxFileBytes": 2097152,
       "maxBatchCount": 1,
-      "allowedMimeTypes": [
-        "text/plain"
-      ],
       "allowedExtensions": [
         "txt"
+      ],
+      "allowedMimeTypes": [
+        "text/plain"
       ]
     },
     "relatedTools": [
-      "rtf-to-pdf",
       "markdown-to-pdf",
-      "word-to-pdf"
+      "csv-to-pdf",
+      "merge-pdf",
+      "page-numbers-pdf"
     ],
-    "seoTitle": "Convert Plain Text TXT to PDF | FileNimble",
-    "seoDescription": "Convert plain text files into paginated PDF documents with temporary server processing. Review line wrapping and the generated pages before sharing."
+    "seoTitle": "Convert TXT to PDF Online – Free & Private | FileNimble",
+    "seoDescription": "Turn plain text files into paginated, searchable PDF documents directly in your browser with A4 or Letter layout and margin controls."
   },
   {
     "id": "rtf_to_pdf",
@@ -710,15 +792,17 @@
     "id": "markdown_to_pdf",
     "slug": "markdown-to-pdf",
     "category": "to_pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "server",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling.",
-    "privacyLabel": "Secure server processing",
-    "title": "Convert Markdown to PDF",
-    "description": "Render Markdown documents into styled, paginated PDF files.",
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side Markdown token renderer into native pdf-lib typography (no HTML execution). Max 2 MiB, 200 pages.",
+    "privacyLabel": "Runs in browser",
+    "title": "Markdown to PDF Converter",
+    "description": "Convert Markdown (.md) notes into structured, paginated PDFs directly in your browser without HTML execution.",
     "inputFormats": [
-      "md"
+      "md",
+      "markdown",
+      "txt"
     ],
     "outputFormats": [
       "pdf"
@@ -726,31 +810,63 @@
     "limits": {
       "maxFileBytes": 2097152,
       "maxBatchCount": 1,
+      "allowedExtensions": [
+        "md",
+        "markdown",
+        "txt"
+      ],
       "allowedMimeTypes": [
         "text/markdown",
         "text/plain"
-      ],
-      "allowedExtensions": [
-        "md",
-        "markdown"
       ]
     },
     "relatedTools": [
-      "markdown-to-docx",
+      "txt-to-pdf",
       "markdown-to-html",
-      "docx-to-markdown"
+      "csv-to-pdf",
+      "merge-pdf"
     ],
-    "seoTitle": "Convert Markdown to PDF | FileNimble",
-    "seoDescription": "Render Markdown documents into paginated PDF files using temporary server processing. Review supported markup, layout limits and the generated output."
+    "seoTitle": "Convert Markdown to PDF Online – Free & Private | FileNimble",
+    "seoDescription": "Convert Markdown documents into clean, paginated PDFs with headings, lists, quotes, and code blocks right in your browser."
   },
   {
     "id": "csv_to_pdf",
     "slug": "csv-to-pdf",
     "category": "to_pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side CSV table to paginated PDF via pdf-lib with repeating headers. Max 5 MiB, 2,000 rows, 20 columns.",
+    "title": "CSV to PDF Converter",
+    "description": "Convert CSV spreadsheets into readable, paginated PDF tables with repeating headers in your browser.",
+    "inputFormats": [
+      "csv",
+      "tsv"
+    ],
+    "outputFormats": [
+      "pdf"
+    ],
+    "limits": {
+      "maxFileBytes": 5242880,
+      "maxBatchCount": 1,
+      "allowedExtensions": [
+        "csv",
+        "tsv"
+      ],
+      "allowedMimeTypes": [
+        "text/csv",
+        "text/tab-separated-values"
+      ]
+    },
+    "relatedTools": [
+      "txt-to-pdf",
+      "markdown-to-pdf",
+      "csv-to-json",
+      "csv-to-tsv"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Convert CSV to PDF Online – Table Formatter | FileNimble",
+    "seoDescription": "Turn CSV files into neat, paginated PDF tables with automatic landscape orientation and repeating header rows in your browser."
   },
   {
     "id": "epub_to_pdf",
@@ -837,10 +953,37 @@
     "id": "pdf_to_webp",
     "slug": "pdf-to-webp",
     "category": "from_pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side PDF page rendering to WebP using pdfjs-dist and HTML5 Canvas. Max 40 pages per run.",
+    "title": "PDF to WebP Converter",
+    "description": "Render PDF pages into compact WebP images with selectable DPI and quality directly in your browser.",
+    "inputFormats": [
+      "pdf"
+    ],
+    "outputFormats": [
+      "webp"
+    ],
+    "limits": {
+      "maxFileBytes": 26214400,
+      "maxBatchCount": 1,
+      "allowedExtensions": [
+        "pdf"
+      ],
+      "allowedMimeTypes": [
+        "application/pdf"
+      ]
+    },
+    "relatedTools": [
+      "pdf-to-png",
+      "pdf-to-jpg",
+      "webp-to-pdf",
+      "image-compress"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Convert PDF to WebP Online – Free & Private | FileNimble",
+    "seoDescription": "Render PDF pages to lightweight WebP images locally in your browser with DPI, quality, and page range options."
   },
   {
     "id": "pdf_to_tiff",
@@ -1374,37 +1517,154 @@
     "id": "svg_to_png",
     "slug": "svg-to-png",
     "category": "image",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side sanitized SVG rasterizer using HTML5 Canvas. Max 10 files, 5 MiB each, 24 MP output.",
+    "title": "SVG to PNG Converter",
+    "description": "Rasterize vector SVG graphics to transparent PNG images locally in your browser with script and external-URL sanitization.",
+    "inputFormats": [
+      "svg"
+    ],
+    "outputFormats": [
+      "png"
+    ],
+    "limits": {
+      "maxFileBytes": 5242880,
+      "maxBatchCount": 10,
+      "allowedExtensions": [
+        "svg"
+      ],
+      "allowedMimeTypes": [
+        "image/svg+xml"
+      ]
+    },
+    "relatedTools": [
+      "svg-to-jpg",
+      "svg-to-pdf",
+      "png-to-ico",
+      "image-resize"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Convert SVG to PNG Online – Free & Private | FileNimble",
+    "seoDescription": "Convert SVG vector files to sharp, transparent PNG images in your browser. Automatic script sanitization, adjustable scale, and batch ZIP download."
   },
   {
     "id": "svg_to_jpg",
     "slug": "svg-to-jpg",
     "category": "image",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side sanitized SVG rasterizer using HTML5 Canvas with solid background fill. Max 10 files, 5 MiB each.",
+    "title": "SVG to JPG Converter",
+    "description": "Convert vector SVG files into compact JPG images with custom scale, quality, and background color in your browser.",
+    "inputFormats": [
+      "svg"
+    ],
+    "outputFormats": [
+      "jpg"
+    ],
+    "limits": {
+      "maxFileBytes": 5242880,
+      "maxBatchCount": 10,
+      "allowedExtensions": [
+        "svg"
+      ],
+      "allowedMimeTypes": [
+        "image/svg+xml"
+      ]
+    },
+    "relatedTools": [
+      "svg-to-png",
+      "svg-to-pdf",
+      "jpg-to-webp",
+      "image-compress"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Convert SVG to JPG Online – Free & Private | FileNimble",
+    "seoDescription": "Rasterize SVG files into lightweight JPG images in your browser with custom background fill, quality control, and safe SVG sanitization."
   },
   {
     "id": "ico_to_png",
     "slug": "ico-to-png",
     "category": "image",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side binary ICO parser extracting PNG/DIB frames. Max 10 files, 10 MiB each, 64 frames max.",
+    "title": "ICO to PNG Converter",
+    "description": "Extract Windows ICO icons and favicons into standard PNG images locally in your browser.",
+    "inputFormats": [
+      "ico"
+    ],
+    "outputFormats": [
+      "png"
+    ],
+    "limits": {
+      "maxFileBytes": 10485760,
+      "maxBatchCount": 10,
+      "allowedExtensions": [
+        "ico"
+      ],
+      "allowedMimeTypes": [
+        "image/x-icon",
+        "image/vnd.microsoft.icon"
+      ]
+    },
+    "relatedTools": [
+      "png-to-ico",
+      "png-to-jpg",
+      "png-to-webp",
+      "image-resize"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Convert ICO to PNG Online – Extract Favicons | FileNimble",
+    "seoDescription": "Extract PNG images from Windows .ico files and favicons locally in your browser. Export the largest frame or every embedded icon resolution."
   },
   {
     "id": "png_to_ico",
     "slug": "png-to-ico",
     "category": "image",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side multi-size PNG-in-ICO binary encoder. Supports 16, 32, 48, 64, 128, and 256 px icon sizes.",
+    "title": "PNG to ICO Converter",
+    "description": "Create multi-resolution Windows .ico favicons from PNG, JPG, or WebP images locally in your browser.",
+    "inputFormats": [
+      "png",
+      "jpg",
+      "jpeg",
+      "webp"
+    ],
+    "outputFormats": [
+      "ico"
+    ],
+    "limits": {
+      "maxFileBytes": 26214400,
+      "maxBatchCount": 1,
+      "allowedExtensions": [
+        "png",
+        "jpg",
+        "jpeg",
+        "webp"
+      ],
+      "allowedMimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+      ]
+    },
+    "relatedTools": [
+      "ico-to-png",
+      "image-resize",
+      "image-crop",
+      "png-to-webp"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Convert PNG to ICO Online – Favicon Generator | FileNimble",
+    "seoDescription": "Turn PNG, JPG, or WebP images into multi-size Windows .ico favicons (16–256 px) right in your browser with transparency support."
   },
   {
     "id": "image_compress",
@@ -1546,28 +1806,157 @@
     "id": "image_rotate",
     "slug": "image-rotate",
     "category": "image",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side HTML5 Canvas image rotator and flipper (0/90/180/270 deg, flip H/V). Max 10 files, 50 MiB each.",
+    "title": "Image Rotator & Flipper",
+    "description": "Rotate images 90°, 180°, or 270° and flip horizontally or vertically directly in your browser.",
+    "inputFormats": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp",
+      "bmp",
+      "gif"
+    ],
+    "outputFormats": [
+      "jpg",
+      "png",
+      "webp"
+    ],
+    "limits": {
+      "maxFileBytes": 52428800,
+      "maxBatchCount": 10,
+      "allowedExtensions": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "bmp",
+        "gif"
+      ],
+      "allowedMimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/bmp",
+        "image/gif"
+      ]
+    },
+    "relatedTools": [
+      "image-crop",
+      "image-resize",
+      "remove-image-metadata",
+      "image-watermark"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Rotate & Flip Image Online – Free & Private | FileNimble",
+    "seoDescription": "Rotate JPG, PNG, WebP, BMP, and GIF images by 90°, 180°, or 270° and mirror horizontally or vertically in your browser."
   },
   {
     "id": "image_watermark",
     "slug": "image-watermark",
     "category": "image",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side HTML5 Canvas text watermark tool. Max 10 files, 50 MiB each, 100-char text.",
+    "title": "Image Watermark Tool",
+    "description": "Stamp customizable corner, centered, or diagonal tiled text watermarks onto images locally in your browser.",
+    "inputFormats": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp",
+      "bmp",
+      "gif"
+    ],
+    "outputFormats": [
+      "jpg",
+      "png",
+      "webp"
+    ],
+    "limits": {
+      "maxFileBytes": 52428800,
+      "maxBatchCount": 10,
+      "allowedExtensions": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "bmp",
+        "gif"
+      ],
+      "allowedMimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/bmp",
+        "image/gif"
+      ]
+    },
+    "relatedTools": [
+      "remove-image-metadata",
+      "image-rotate",
+      "image-resize",
+      "image-compress"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Add Watermark to Image Online – Free & Private | FileNimble",
+    "seoDescription": "Apply text watermarks or diagonal tiled stamps to JPG, PNG, and WebP images directly in your browser with opacity and color controls."
   },
   {
     "id": "remove_image_metadata",
     "slug": "remove-image-metadata",
     "category": "image",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side pixel re-encoding via HTML5 Canvas to discard EXIF, GPS, IPTC, and XMP metadata.",
+    "title": "Remove Image Metadata",
+    "description": "Strip EXIF, GPS, camera, IPTC, and XMP metadata by re-encoding images locally in your browser.",
+    "inputFormats": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp",
+      "bmp",
+      "gif"
+    ],
+    "outputFormats": [
+      "jpg",
+      "png",
+      "webp"
+    ],
+    "limits": {
+      "maxFileBytes": 52428800,
+      "maxBatchCount": 10,
+      "allowedExtensions": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "bmp",
+        "gif"
+      ],
+      "allowedMimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/bmp",
+        "image/gif"
+      ]
+    },
+    "relatedTools": [
+      "image-compress",
+      "image-rotate",
+      "image-resize",
+      "jpg-to-webp"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Remove Image Metadata (EXIF) Online | FileNimble",
+    "seoDescription": "Strip EXIF, GPS coordinates, camera info, IPTC, and XMP metadata from photos by re-encoding pixels locally in your browser."
   },
   {
     "id": "docx_to_text",
@@ -2288,10 +2677,36 @@
     "id": "epub_to_text",
     "slug": "epub-to-text",
     "category": "ebook",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side DRM-free EPUB parser using jszip and fast-xml-parser. Extracts spine chapters to plain text.",
+    "title": "EPUB to Text Converter",
+    "description": "Extract readable plain text in chapter order from DRM-free EPUB ebooks locally in your browser.",
+    "inputFormats": [
+      "epub"
+    ],
+    "outputFormats": [
+      "txt"
+    ],
+    "limits": {
+      "maxFileBytes": 52428800,
+      "maxBatchCount": 1,
+      "allowedExtensions": [
+        "epub"
+      ],
+      "allowedMimeTypes": [
+        "application/epub+zip"
+      ]
+    },
+    "relatedTools": [
+      "txt-to-pdf",
+      "markdown-to-pdf",
+      "extract-archive"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Convert EPUB to Text Online – Free & Private | FileNimble",
+    "seoDescription": "Extract clean plain text in chapter order from DRM-free EPUB ebooks directly in your browser."
   },
   {
     "id": "mp3_to_wav",
@@ -2723,19 +3138,67 @@
     "id": "create_zip",
     "slug": "create-zip",
     "category": "archive",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side DEFLATE ZIP builder using jszip. Max 50 files, 100 MiB combined.",
+    "title": "Create ZIP Archive",
+    "description": "Bundle multiple files into a single compressed ZIP archive locally in your browser.",
+    "inputFormats": [
+      "any"
+    ],
+    "outputFormats": [
+      "zip"
+    ],
+    "limits": {
+      "maxFileBytes": 104857600,
+      "maxBatchCount": 50,
+      "allowedExtensions": [],
+      "allowedMimeTypes": []
+    },
+    "relatedTools": [
+      "extract-archive",
+      "zip-to-tar",
+      "tar-to-zip"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Create ZIP Archive Online – Free & Private | FileNimble",
+    "seoDescription": "Combine up to 50 files into a downloadable DEFLATE-compressed ZIP archive right in your browser with no server uploads."
   },
   {
     "id": "extract_archive",
     "slug": "extract-archive",
     "category": "archive",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Client-side ZIP extractor using jszip with zip-slip and zip-bomb guards. ZIP format only.",
+    "title": "Extract ZIP Archive",
+    "description": "Safely inspect and extract files from ZIP archives locally in your browser.",
+    "inputFormats": [
+      "zip"
+    ],
+    "outputFormats": [
+      "any"
+    ],
+    "limits": {
+      "maxFileBytes": 52428800,
+      "maxBatchCount": 1,
+      "allowedExtensions": [
+        "zip"
+      ],
+      "allowedMimeTypes": [
+        "application/zip"
+      ]
+    },
+    "relatedTools": [
+      "create-zip",
+      "zip-to-tar",
+      "tar-to-zip"
+    ],
+    "privacyLabel": "Runs in browser",
+    "seoTitle": "Extract ZIP Files Online – Safe Browser Unzip | FileNimble",
+    "seoDescription": "Extract standard ZIP archives locally in your browser with path-traversal and decompression-bomb safety checks."
   },
   {
     "id": "ai_document_summarizer",
