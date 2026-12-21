@@ -5,3 +5,6 @@ export * from './transforms';
 export * from './encoder';
 export * from './batch';
 export * from './heicEvaluation';
+export * from './svg';
+export * from './ico';
+export * from './operations';

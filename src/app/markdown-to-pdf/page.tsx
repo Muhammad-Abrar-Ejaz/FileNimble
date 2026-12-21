@@ -1,7 +1,7 @@
-import { DocumentToolPage, documentMetadata } from '@/components/converter/document/DocumentToolPage';
+import { ToPdfPage, toPdfMetadata } from '@/components/converter/pdf/ToPdfPage';
 
-export const metadata = documentMetadata('markdown-to-pdf');
+export const metadata = toPdfMetadata('markdown-to-pdf');
 
 export default function Page() {
-  return <DocumentToolPage slug="markdown-to-pdf" />;
+  return <ToPdfPage slug="markdown-to-pdf" />;
 }

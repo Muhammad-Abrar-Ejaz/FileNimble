@@ -1,7 +1,7 @@
-import { DocumentToolPage, documentMetadata } from '@/components/converter/document/DocumentToolPage';
+import { ToPdfPage, toPdfMetadata } from '@/components/converter/pdf/ToPdfPage';
 
-export const metadata = documentMetadata('txt-to-pdf');
+export const metadata = toPdfMetadata('txt-to-pdf');
 
 export default function Page() {
-  return <DocumentToolPage slug="txt-to-pdf" />;
+  return <ToPdfPage slug="txt-to-pdf" />;
 }

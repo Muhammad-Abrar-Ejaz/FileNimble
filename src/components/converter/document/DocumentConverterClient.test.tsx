@@ -14,6 +14,9 @@ vi.mock('@/components/uploader/UniversalUploader', () => ({
 }));
 vi.mock('@/components/tools/PrivacyBadge', () => ({ PrivacyBadge: () => null }));
 
+let finishUpload: (() => void) | null = null;
+let autoFinishUpload = true;
+
 class FakeXHR {
   upload: { onprogress: ((event: { lengthComputable: boolean; loaded: number; total: number }) => void) | null } = { onprogress: null };
   onload: (() => void) | null = null;
@@ -30,7 +33,12 @@ class FakeXHR {
   send(body: XMLHttpRequestBodyInit | null) {
     xhrCalls.push({ method: this.method, url: this.url, headers: this.headers, body, withCredentials: this.withCredentials });
     this.upload.onprogress?.({ lengthComputable: true, loaded: 5, total: 10 });
-    setTimeout(() => { this.status = 204; this.onload?.(); this.onloadend?.(); }, 25);
+    const complete = () => { this.status = 204; this.onload?.(); this.onloadend?.(); };
+    if (autoFinishUpload) {
+      setTimeout(complete, 25);
+    } else {
+      finishUpload = complete;
+    }
   }
   abort() { this.onabort?.(); this.onloadend?.(); }
 }
@@ -63,6 +71,7 @@ function serverFetch(input: RequestInfo | URL, init?: RequestInit) {
 describe('DocumentConverterClient server workflow', () => {
   beforeEach(() => {
     calls.length = 0; xhrCalls.length = 0; serverState = 'COMPLETED'; createStatus = 201;
+    finishUpload = null; autoFinishUpload = true;
     vi.stubGlobal('fetch', vi.fn(serverFetch));
     vi.stubGlobal('XMLHttpRequest', FakeXHR as unknown as typeof XMLHttpRequest);
   });
@@ -71,11 +80,14 @@ describe('DocumentConverterClient server workflow', () => {
   const tool = MEDIA_TOOLS.find(item => item.slug === 'tar-to-zip')!;
 
   it('uploads without browser credentials, reports progress, polls once, and requests a private download token', async () => {
+    autoFinishUpload = false;
     render(<DocumentConverterClient tool={tool} />);
     fireEvent.click(screen.getByRole('button', { name: 'Select synthetic archive' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Upload and convert' }));
     expect(await screen.findByLabelText('Upload progress')).toBeTruthy();
     expect(await screen.findByText('50%')).toBeTruthy();
+    await waitFor(() => expect(finishUpload).not.toBeNull());
+    finishUpload!();
     expect(await screen.findByRole('button', { name: 'Download' })).toBeTruthy();
 
     const create = calls.find(call => call.url.endsWith('/api/v1/jobs') && call.method === 'POST')!;

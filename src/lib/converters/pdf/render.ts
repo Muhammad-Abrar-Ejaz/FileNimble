@@ -3,7 +3,7 @@ import { validatePages } from './pages';
 import { sanitizeFilename } from '@/lib/utils';
 
 /** Only imported by PDF-to-image tools after structural validation in our worker. */
-export async function renderPdfPages(file: File, pages: number[], format: 'jpg' | 'png', dpi: number, quality: number, signal: AbortSignal, progress?: (done: number, total: number) => void): Promise<PdfOutput[]> {
+export async function renderPdfPages(file: File, pages: number[], format: 'jpg' | 'png' | 'webp', dpi: number, quality: number, signal: AbortSignal, progress?: (done: number, total: number) => void): Promise<PdfOutput[]> {
   if (![72, 144].includes(dpi) || !Number.isFinite(quality) || quality < 0.1 || quality > 1) throw new Error('Choose 72 or 144 DPI and quality between 10% and 100%.');
   if (!pages.length || pages.length > PDF_LIMITS.renderPages) throw new Error('Render between 1 and 40 pages at a time.');
   signal.throwIfAborted();
@@ -35,13 +35,21 @@ export async function renderPdfPages(file: File, pages: number[], format: 'jpg' 
         canvas.width = width; canvas.height = height;
         await page.render({ canvas, viewport, background: '#ffffff', annotationMode: pdfjs.AnnotationMode.DISABLE }).promise;
         signal.throwIfAborted();
-        const mimeType = format === 'jpg' ? 'image/jpeg' : 'image/png';
+        const mimeType = format === 'jpg' ? 'image/jpeg' : format === 'webp' ? 'image/webp' : 'image/png';
         const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Unable to encode this page.')), mimeType, quality));
         if (blob.type !== mimeType) throw new Error('This browser does not support the requested image output.');
         outputBytes += blob.size;
         if (outputBytes > PDF_LIMITS.outputBytes) throw new Error('Images exceed 100 MiB. Choose fewer pages or a lower DPI.');
         const bytes = new Uint8Array(await blob.arrayBuffer());
-        if (format === 'jpg' ? bytes[0] !== 255 || bytes[1] !== 216 || bytes[2] !== 255 : bytes.slice(0, 8).join(',') !== '137,80,78,71,13,10,26,10') throw new Error('The output image signature is invalid.');
+        const validSig =
+          format === 'jpg'
+            ? bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255
+            : format === 'webp'
+            ? bytes.length >= 12 &&
+              bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+              bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+            : bytes.slice(0, 8).join(',') === '137,80,78,71,13,10,26,10';
+        if (!validSig) throw new Error('The output image signature is invalid.');
         const base = sanitizeFilename(file.name.replace(/\.pdf$/i, '')).slice(0, 150) || 'document';
         outputs.push({ name: `${base}-page-${index + 1}.${format}`, bytes, mimeType });
         progress?.(outputs.length, pages.length);
