@@ -1,7 +1,4 @@
-import { DocumentToolPage, documentMetadata } from '@/components/converter/document/DocumentToolPage';
-
-export const metadata = documentMetadata('xlsx-to-csv');
-
-export default function Page() {
-  return <DocumentToolPage slug="xlsx-to-csv" />;
-}
+import { toolMetadata } from '@/lib/seo';
+import { SheetConverter } from '@/components/converter/document/SheetConverter';
+export const metadata = toolMetadata('xlsx-to-csv');
+export default function Page() { return <SheetConverter mode="xlsx-to-csv" />; }

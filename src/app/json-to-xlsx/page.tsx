@@ -1,7 +1,4 @@
-import { DocumentToolPage, documentMetadata } from '@/components/converter/document/DocumentToolPage';
-
-export const metadata = documentMetadata('json-to-xlsx');
-
-export default function Page() {
-  return <DocumentToolPage slug="json-to-xlsx" />;
-}
+import { toolMetadata } from '@/lib/seo';
+import { SheetConverter } from '@/components/converter/document/SheetConverter';
+export const metadata = toolMetadata('json-to-xlsx');
+export default function Page() { return <SheetConverter mode="json-to-xlsx" />; }

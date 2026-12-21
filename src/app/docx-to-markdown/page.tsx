@@ -1,7 +1,4 @@
-import { DocumentToolPage, documentMetadata } from '@/components/converter/document/DocumentToolPage';
-
-export const metadata = documentMetadata('docx-to-markdown');
-
-export default function Page() {
-  return <DocumentToolPage slug="docx-to-markdown" />;
-}
+import { toolMetadata } from '@/lib/seo';
+import { WordConverter } from '@/components/converter/document/WordConverter';
+export const metadata = toolMetadata('docx-to-markdown');
+export default function Page() { return <WordConverter mode="docx-to-markdown" />; }
