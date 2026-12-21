@@ -395,6 +395,15 @@
     ]
   },
   {
+    "id": "pdf_to_text",
+    "slug": "pdf-to-text",
+    "category": "from_pdf",
+    "status": "planned",
+    "indexable": false,
+    "processingMode": "tbd",
+    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+  },
+  {
     "id": "scan_to_pdf",
     "slug": "scan-to-pdf",
     "category": "pdf",
@@ -1022,40 +1031,64 @@
     "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
   },
   {
-    "id": "pdf_to_text",
-    "slug": "pdf-to-text",
-    "category": "from_pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
-  },
-  {
     "id": "pdf_to_markdown",
     "slug": "pdf-to-markdown",
     "category": "from_pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Up to 25 MiB and 200 pages. Selectable text only.",
+    "privacyLabel": "Runs in browser",
+    "title": "PDF TO MARKDOWN",
+    "description": "Export selectable PDF text as Markdown paragraphs in your browser. Layout and images are not preserved.",
+    "inputFormats": [
+      "pdf"
+    ],
+    "outputFormats": [
+      "md"
+    ],
+    "seoTitle": "PDF TO MARKDOWN Converter | FileNimble",
+    "seoDescription": "Convert PDF TO MARKDOWN locally in your browser. Export selectable PDF text as Markdown paragraphs in your browser. Layout and images are not preserved."
   },
   {
     "id": "pdf_to_html",
     "slug": "pdf-to-html",
     "category": "from_pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Up to 25 MiB and 200 pages. Selectable text only.",
+    "privacyLabel": "Runs in browser",
+    "title": "PDF TO HTML",
+    "description": "Export selectable PDF text as HTML paragraphs in your browser. Layout and images are not preserved.",
+    "inputFormats": [
+      "pdf"
+    ],
+    "outputFormats": [
+      "html"
+    ],
+    "seoTitle": "PDF TO HTML Converter | FileNimble",
+    "seoDescription": "Convert PDF TO HTML locally in your browser. Export selectable PDF text as HTML paragraphs in your browser. Layout and images are not preserved."
   },
   {
     "id": "pdf_to_csv",
     "slug": "pdf-to-csv",
     "category": "from_pdf",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Up to 25 MiB and 200 pages. Selectable text only.",
+    "privacyLabel": "Runs in browser",
+    "title": "PDF TO CSV",
+    "description": "Export selectable PDF text as a single-column CSV with one row per extracted line.",
+    "inputFormats": [
+      "pdf"
+    ],
+    "outputFormats": [
+      "csv"
+    ],
+    "seoTitle": "PDF TO CSV Converter | FileNimble",
+    "seoDescription": "Convert PDF TO CSV locally in your browser. Export selectable PDF text as a single-column CSV with one row per extracted line."
   },
   {
     "id": "pdf_to_pdfa",
@@ -1962,31 +1995,53 @@
     "id": "docx_to_text",
     "slug": "docx-to-text",
     "category": "document_data",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Basic text and headings only. Embedded media and complex formatting unsupported.",
+    "privacyLabel": "Runs in browser",
+    "title": "DOCX TO TEXT",
+    "description": "Convert document text and basic formatting locally in your browser.",
+    "seoTitle": "DOCX TO TEXT Converter | FileNimble",
+    "seoDescription": "Convert DOCX TO TEXT locally in your browser. Convert document text and basic formatting locally in your browser.",
+    "inputFormats": [
+      "docx"
+    ],
+    "outputFormats": [
+      "txt"
+    ]
   },
   {
     "id": "docx_to_html",
     "slug": "docx-to-html",
     "category": "document_data",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "tbd",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling."
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Basic text and headings only. Embedded media and complex formatting unsupported.",
+    "privacyLabel": "Runs in browser",
+    "title": "DOCX TO HTML",
+    "description": "Convert document text and basic formatting locally in your browser.",
+    "seoTitle": "DOCX TO HTML Converter | FileNimble",
+    "seoDescription": "Convert DOCX TO HTML locally in your browser. Convert document text and basic formatting locally in your browser.",
+    "inputFormats": [
+      "docx"
+    ],
+    "outputFormats": [
+      "html"
+    ]
   },
   {
     "id": "docx_to_markdown",
     "slug": "docx-to-markdown",
     "category": "document_data",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "server",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling.",
-    "privacyLabel": "Secure server processing",
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Basic text and headings only. Embedded media and complex formatting unsupported.",
+    "privacyLabel": "Runs in browser",
     "title": "Convert Word DOCX to Markdown",
-    "description": "Convert Microsoft Word DOCX documents into clean GitHub Flavored Markdown.",
+    "description": "Convert document text and basic formatting locally in your browser.",
     "inputFormats": [
       "docx"
     ],
@@ -2008,20 +2063,20 @@
       "markdown-to-html",
       "word-to-pdf"
     ],
-    "seoTitle": "Convert Word DOCX to Markdown | FileNimble",
-    "seoDescription": "Convert Microsoft Word DOCX documents into clean GitHub Flavored Markdown."
+    "seoTitle": "DOCX TO MARKDOWN Converter | FileNimble",
+    "seoDescription": "Convert DOCX TO MARKDOWN locally in your browser. Convert document text and basic formatting locally in your browser."
   },
   {
     "id": "markdown_to_docx",
     "slug": "markdown-to-docx",
     "category": "document_data",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "server",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling.",
-    "privacyLabel": "Secure server processing",
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "Basic text and headings only. Embedded media and complex formatting unsupported.",
+    "privacyLabel": "Runs in browser",
     "title": "Convert Markdown to Word DOCX",
-    "description": "Transform Markdown files into editable Microsoft Word DOCX documents.",
+    "description": "Convert document text and basic formatting locally in your browser.",
     "inputFormats": [
       "md"
     ],
@@ -2045,8 +2100,8 @@
       "markdown-to-pdf",
       "markdown-to-html"
     ],
-    "seoTitle": "Convert Markdown to Word DOCX | FileNimble",
-    "seoDescription": "Transform Markdown files into editable Microsoft Word DOCX documents."
+    "seoTitle": "MARKDOWN TO DOCX Converter | FileNimble",
+    "seoDescription": "Convert MARKDOWN TO DOCX locally in your browser. Convert document text and basic formatting locally in your browser."
   },
   {
     "id": "markdown_to_html",
@@ -2128,13 +2183,13 @@
     "id": "xlsx_to_csv",
     "slug": "xlsx-to-csv",
     "category": "document_data",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "server",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling.",
-    "privacyLabel": "Secure server processing",
-    "title": "Convert Excel XLSX to CSV",
-    "description": "Extract Excel workbook data to standard RFC 4180 CSV format.",
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "10 MiB limit. XLSX reads the first worksheet. Formulas are not evaluated.",
+    "privacyLabel": "Runs in browser",
+    "title": "XLSX to CSV",
+    "description": "Convert XLSX tabular data to CSV locally in your browser.",
     "inputFormats": [
       "xlsx"
     ],
@@ -2156,20 +2211,20 @@
       "xlsx-to-json",
       "json-to-csv"
     ],
-    "seoTitle": "Convert Excel XLSX to CSV | FileNimble",
-    "seoDescription": "Extract Excel workbook cell data to CSV using temporary server processing. Check worksheet selection, formula handling and flat-table limitations."
+    "seoTitle": "XLSX TO CSV Converter | FileNimble",
+    "seoDescription": "Convert XLSX TO CSV locally in your browser. Convert XLSX tabular data to CSV locally in your browser."
   },
   {
     "id": "csv_to_xlsx",
     "slug": "csv-to-xlsx",
     "category": "document_data",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "server",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling.",
-    "privacyLabel": "Secure server processing",
-    "title": "Convert CSV to Excel XLSX",
-    "description": "Transform tabular CSV data into a Microsoft Excel XLSX workbook with temporary server processing.",
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "10 MiB limit. XLSX reads the first worksheet. Formulas are not evaluated.",
+    "privacyLabel": "Runs in browser",
+    "title": "CSV to XLSX",
+    "description": "Convert CSV tabular data to XLSX locally in your browser.",
     "inputFormats": [
       "csv"
     ],
@@ -2192,20 +2247,20 @@
       "csv-to-json",
       "json-to-xlsx"
     ],
-    "seoTitle": "Convert CSV to Excel XLSX | FileNimble",
-    "seoDescription": "Transform tabular CSV data into a Microsoft Excel XLSX workbook with temporary server processing."
+    "seoTitle": "CSV TO XLSX Converter | FileNimble",
+    "seoDescription": "Convert CSV TO XLSX locally in your browser. Convert CSV tabular data to XLSX locally in your browser."
   },
   {
     "id": "xlsx_to_json",
     "slug": "xlsx-to-json",
     "category": "document_data",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "server",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling.",
-    "privacyLabel": "Secure server processing",
-    "title": "Convert Excel XLSX to JSON",
-    "description": "Extract Excel spreadsheet data into a structured JSON array of objects.",
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "10 MiB limit. XLSX reads the first worksheet. Formulas are not evaluated.",
+    "privacyLabel": "Runs in browser",
+    "title": "XLSX to JSON",
+    "description": "Convert XLSX tabular data to JSON locally in your browser.",
     "inputFormats": [
       "xlsx"
     ],
@@ -2227,20 +2282,20 @@
       "xlsx-to-csv",
       "csv-to-json"
     ],
-    "seoTitle": "Convert Excel XLSX to JSON | FileNimble",
-    "seoDescription": "Extract Excel spreadsheet data into a structured JSON array of objects."
+    "seoTitle": "XLSX TO JSON Converter | FileNimble",
+    "seoDescription": "Convert XLSX TO JSON locally in your browser. Convert XLSX tabular data to JSON locally in your browser."
   },
   {
     "id": "json_to_xlsx",
     "slug": "json-to-xlsx",
     "category": "document_data",
-    "status": "planned",
-    "indexable": false,
-    "processingMode": "server",
-    "notes": "Set limits, engine, privacy label, formats and SEO metadata before enabling.",
-    "privacyLabel": "Secure server processing",
-    "title": "Convert JSON to Excel XLSX",
-    "description": "Convert JSON data arrays and objects into a structured Excel XLSX spreadsheet.",
+    "status": "live",
+    "indexable": true,
+    "processingMode": "client",
+    "notes": "10 MiB limit. XLSX reads the first worksheet. Formulas are not evaluated.",
+    "privacyLabel": "Runs in browser",
+    "title": "JSON to XLSX",
+    "description": "Convert JSON tabular data to XLSX locally in your browser.",
     "inputFormats": [
       "json"
     ],
@@ -2263,8 +2318,8 @@
       "json-to-csv",
       "csv-to-xlsx"
     ],
-    "seoTitle": "Convert JSON to Excel XLSX | FileNimble",
-    "seoDescription": "Convert JSON data arrays and objects into a structured Excel XLSX spreadsheet."
+    "seoTitle": "JSON TO XLSX Converter | FileNimble",
+    "seoDescription": "Convert JSON TO XLSX locally in your browser. Convert JSON tabular data to XLSX locally in your browser."
   },
   {
     "id": "csv_to_json",
